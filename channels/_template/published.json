@@ -1,0 +1,17 @@
+{
+  "channel": "",
+  "videos": [
+    {
+      "number": 1,
+      "type": "short",
+      "keyword": "",
+      "title": "",
+      "youtube_url": "",
+      "published_at": "",
+      "playlist": "",
+      "views_7d": null,
+      "ctr": null
+    }
+  ],
+  "notes": "views_7d/ctr come from vidIQ analytics only — never invent"
+}

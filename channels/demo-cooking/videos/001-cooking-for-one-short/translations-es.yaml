@@ -1,0 +1,14 @@
+# Spanish dub — native phrasing, written for this video (NOT a word-for-word
+# machine translation). Each line matches the scene it dubs.
+language: es
+scenes:
+  - scene: 0
+    text: "¿Cocinas solo para ti? Aquí tienes una cena de verdad en quince minutos. Sin sobras, sin desperdicio y con una sola sartén que lavar."
+  - scene: 1
+    text: "Necesitas una pechuga de pollo, un sobre de arroz para microondas, mantequilla, ajo, medio limón, sal y pimienta. Y nada más."
+  - scene: 2
+    text: "Corta el pollo en láminas finas, sazónalo bien y dóralo en mantequilla a fuego medio-alto. Tres o cuatro minutos por lado, hasta que quede dorado."
+  - scene: 3
+    text: "Añade el ajo y un chorro de limón, y baña el pollo con la mantequilla. El arroz tarda noventa segundos en el microondas."
+  - scene: 4
+    text: "Sírvelo en el plato, ponle un poco de perejil y la cena está lista. Quince minutos, una sartén y un cocinero feliz. Suscríbete para más comidas para uno."

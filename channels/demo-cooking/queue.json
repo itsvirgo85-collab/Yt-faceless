@@ -1,0 +1,6 @@
+{
+  "channel": "demo-cooking",
+  "next_number": 1,
+  "queue": [],
+  "notes": "status: planned|in_production|ready|published|skipped"
+}

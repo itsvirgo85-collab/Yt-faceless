@@ -1,0 +1,21 @@
+# Render blueprint — YouTube Faceless Automation dashboard (free tier).
+# This file only declares the service; it does not create an account or deploy.
+# Deploy: push the repo to GitHub, then in the Render dashboard use
+# "New + > Blueprint" and point it at this repo. Set YFA_DASHBOARD_PASSWORD
+# in the Render dashboard when prompted (sync: false = never stored here).
+services:
+  - type: web
+    name: yfa-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Render's documented override for a Docker service (startCommand only
+    # applies to native-environment services). The Dockerfile CMD already
+    # runs `python web/app.py`; this keeps the entrypoint explicit.
+    dockerCommand: python web/app.py
+    plan: free
+    envVars:
+      - key: YFA_DASHBOARD_PASSWORD
+        sync: false
+      - key: PORT
+        value: "10000"

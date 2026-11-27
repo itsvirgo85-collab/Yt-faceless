@@ -1,0 +1,12 @@
+# Keep the Docker build context small: never ship the local venv,
+# build scratch, job logs, or credentials into the image.
+.venv/
+__pycache__/
+*.pyc
+.build_tmp/
+web/jobs/
+.git/
+client_secret.json
+token.json
+channels/*/client_secret.json
+channels/*/token.json

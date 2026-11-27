@@ -1,0 +1,60 @@
+# Standalone requirements — YouTube faceless automation system
+#
+# Install into a venv (do NOT use --break-system-packages on a PEP 668
+# managed system Python):
+#   python3 -m venv .venv-standalone
+#   .venv-standalone/bin/pip install -r standalone/requirements-standalone.txt
+#   (Windows: .venv-standalone\Scripts\pip install -r standalone\requirements-standalone.txt)
+#
+# Decided by reading what scripts/*.py actually import (core: PyYAML,
+# Pillow; merge scripts: google-api-python-client, edge-tts,
+# youtube-transcript-api, trendspyg, requests). Pins are taken from
+# scripts/requirements-github.txt where they exist there.
+#
+# Pillow is NOT pinned in scripts/requirements-github.txt (it ships as a
+# system package on the dev VM, 10.2.0); it is pinned here to that
+# verified version.
+
+# --- Core: config loading + thumbnails -------------------------------------
+PyYAML==6.0.4        # MIT — channel.yaml / scenes.yaml loading
+Pillow==10.2.0       # HPND — thumbnails (1280x720) and image checks
+
+# --- Phase 1: YouTube Data API publish (googleapis, Apache-2.0) ------------
+google-api-python-client==2.202.0
+google-auth-oauthlib==1.5.0
+google-auth-httplib2==0.4.4
+google-auth==2.63.1
+
+# --- Phase 2: transcript analysis (jdepoix/youtube-transcript-api, MIT) ----
+youtube-transcript-api==1.2.5
+requests==2.34.2
+
+# --- Phase 3: trends (flack0x/trendspyg, MIT; pytrends is ARCHIVED) --------
+trendspyg==1.9.0
+
+# --- Backup voice engine (rany2/edge-tts, LGPLv3; no API key) --------------
+# Use unmodified as library/CLI only.
+edge-tts==7.3.1
+
+# --- OPTIONAL: captions (SYSTRAN/faster-whisper, MIT) -----------------------
+# Enables scripts/captions.py. Heavy (ctranslate2 + av + numpy).
+# Uncomment to install.
+# faster-whisper==1.2.1
+# ctranslate2==4.9.1
+# av==19.0.2
+# numpy==2.5.5
+
+# --- OPTIONAL: backup voice engines (NOT installed by default) -------------
+# These are what made the in-tree .venv 6.4 GB. Install only if you
+# actually want a local/offline backup voice; the default voice engine
+# is the Muse TTS CLI, with edge-tts as the outside-Muse fallback.
+# kokoro (hexgrad/Kokoro, Apache-2.0) — needs torch + transformers.
+# kokoro==0.9.4
+# torch==2.15.0
+# transformers==5.24.1
+# misaki==0.9.4
+# phonemizer-fork==3.3.2
+# spacy==3.8.18
+# onnxruntime==1.32.0
+# piper (OHF-Voice/piper1-gpl, GPL-3.0) — separate process/CLI only.
+# piper-tts==1.8.0

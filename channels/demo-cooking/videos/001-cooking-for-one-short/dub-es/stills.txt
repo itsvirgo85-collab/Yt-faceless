@@ -1,0 +1,11 @@
+file '/home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/images/scene0.webp'
+duration 9.672
+file '/home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/images/scene1.webp'
+duration 8.448
+file '/home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/images/scene2.webp'
+duration 9.648
+file '/home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/images/scene3.webp'
+duration 7.920
+file '/home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/images/scene4.webp'
+duration 11.328
+file '/home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/images/scene4.webp'

@@ -1,0 +1,11 @@
+# Keywords — Demo Cooking (build order)
+- cooking for one
+- easy meals for one person
+- simple meal prep for beginners
+- one pan dinner for one
+- cheap meals for one person
+- single serving dinner ideas
+- meal prep for one person
+- quick lunch for one
+- easy chicken dinner for one
+- budget cooking for one

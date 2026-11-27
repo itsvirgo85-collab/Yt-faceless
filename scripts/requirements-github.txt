@@ -1,0 +1,53 @@
+# Pinned packages for the merged GitHub pieces (27 Nov 2026).
+# Install into the project venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements-github.txt
+# System python3 on this VM is externally managed (PEP 668) and its
+# Debian urllib3 cannot be uninstalled, so DO NOT pip-install these
+# with --break-system-packages — use the venv above.
+# Versions are the exact ones verified in .venv on 27 Nov 2026.
+# License note per line; see docs/github-integrations.md for the full
+# license discussion (LGPLv3/GPL-3.0/AGPL-3.0 constraints).
+
+# Phase 1 — publish (googleapis/google-api-python-client, Apache-2.0)
+google-api-python-client==2.202.0  # Apache-2.0
+google-auth-oauthlib==1.5.0        # Apache-2.0 (Desktop-app OAuth flow)
+google-auth-httplib2==0.4.4        # Apache-2.0
+google-auth==2.63.1                # Apache-2.0 (transitive)
+
+# Phase 1 — captions (SYSTRAN/faster-whisper, MIT)
+faster-whisper==1.2.1              # MIT
+ctranslate2==4.9.1                 # MIT (transitive, inference engine)
+# NOTE: faster-whisper 1.2.1 decodes file paths with PyAV
+# (av.open(..., metadata_errors="ignore")), which PyAV 19 rejects.
+# scripts/captions.py bypasses PyAV by decoding with ffmpeg to a numpy
+# array, so the pinned av below is present but unused on that path.
+av==19.0.2                         # BSD-3-Clause (transitive; see note above)
+numpy==2.5.5                       # BSD-3-Clause (transitive)
+onnxruntime==1.32.0                # MIT (transitive, via kokoro/piper deps)
+
+# Phase 2 — transcript analysis (jdepoix/youtube-transcript-api, MIT)
+youtube-transcript-api==1.2.5      # MIT
+requests==2.34.2                   # Apache-2.0 (transitive)
+
+# Phase 3 — trends (flack0x/trendspyg, MIT; pytrends is ARCHIVED, do not use)
+trendspyg==1.9.0                   # MIT
+
+# Phase 3 — backup voices (config options only; default voice unchanged)
+edge-tts==7.3.1                    # LGPLv3 (MIT only for src/edge_tts/srt_composer.py)
+                                   # Use unmodified as library/CLI only.
+# kokoro — Apache-2.0. Verified 27 Nov 2026 (install finished after
+# the main merge report; import OK).
+kokoro==0.9.4                      # Apache-2.0
+torch==2.15.0                      # BSD-3-Clause (transitive, kokoro dep)
+transformers==5.24.1               # Apache-2.0 (transitive, kokoro dep)
+misaki==0.9.4                      # Apache-2.0 (transitive, kokoro dep)
+phonemizer-fork==3.3.2             # GPL-3.0 (transitive, kokoro dep —
+                                   # used by kokoro only, same separate-use
+                                   # caution as piper if ever vendored)
+spacy==3.8.18                      # MIT (transitive, kokoro dep)
+piper-tts==1.8.0                   # GPL-3.0 — separate process/CLI only
+                                   # (venv `piper` binary); never link its
+                                   # code into this codebase.
+
+# Shared helpers already used by the system
+PyYAML==6.0.4                      # MIT (channel.yaml loading)

@@ -1,0 +1,13 @@
+type: long
+keyword: "one pan dinner for one"
+title: "One Pan Dinner For One"
+scenes:
+  - image: "images/scene0.webp"
+    duration: 10
+    narration: "[Hook for: one pan dinner for one]"
+  - image: "images/scene1.webp"
+    duration: 10
+    narration: "[Main point for: one pan dinner for one]"
+  - image: "images/scene2.webp"
+    duration: 10
+    narration: "[Close for: one pan dinner for one]"

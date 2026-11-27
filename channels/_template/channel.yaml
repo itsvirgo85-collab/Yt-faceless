@@ -1,0 +1,344 @@
+# =============================================================================
+# channel.yaml — Channel configuration (TEMPLATE)
+# =============================================================================
+# Copy this file to channels/<slug>/channel.yaml and fill in every value
+# for that channel. NOTHING channel-specific lives in code or in the
+# templates under templates/ — every channel-specific value comes from here.
+#
+# Placeholders / conventions:
+#   - Fill in every field; leave a field empty ("") only where marked optional.
+#   - Do NOT invent volume, KD, or CPC anywhere in this file.
+#   - Brand colours below are NEUTRAL defaults. Override them per channel.
+#   - Voice id / speed below are the TTS CLI defaults, not a channel choice.
+# =============================================================================
+
+# --- Channel identity -------------------------------------------------------
+channel:
+  # Display name of the channel, exactly as it appears on YouTube.
+  # Allowed: any non-empty string. Default: "" (must be set per channel).
+  name: ""
+
+  # YouTube handle, without the leading "@" (e.g. "mychannel").
+  # Allowed: any valid YouTube handle. Default: "" (must be set per channel).
+  handle: ""
+
+  # Filesystem slug for this channel: the <slug> in channels/<slug>/ and in
+  # video-package paths channels/<slug>/videos/NNN-<slug>/.
+  # Allowed: lowercase letters, digits and hyphens only, e.g. "my-channel".
+  # Default: "" (must be set per channel; normally the handle lowercased,
+  # without the leading "@").
+  slug: ""
+
+  # Short niche label, e.g. "cooking", "personal finance", "gardening".
+  # Allowed: any short string. Default: "" (must be set per channel).
+  niche: ""
+
+  # One-sentence topic statement: what the channel teaches / covers.
+  # Allowed: any string. Default: "" (must be set per channel).
+  topic: ""
+
+  # Primary video / narration language, ISO 639-1 code (e.g. "en", "es", "de").
+  # Allowed: ISO 639-1 code. Default: "en".
+  language: en
+
+  # Target-market country, ISO 3166-1 alpha-2 code (e.g. "US", "GB", "DE").
+  # Used for keyword research market and upload defaults.
+  # Allowed: ISO 3166-1 alpha-2 code. Default: "US".
+  country: US
+
+  # Target audience description, e.g. "adults 25-45 new to cooking".
+  # Allowed: any string. Default: "" (must be set per channel).
+  audience: ""
+
+  # Is this a demo / test channel? Must be false for a real channel.
+  # Allowed: true | false. Default: false.
+  demo: false
+
+# --- Voice (TTS) ------------------------------------------------------------
+voice:
+  # TTS voice id passed to: tts speak --voice <id> ...
+  # Allowed: any voice id supported by the TTS CLI.
+  # Default: "avocado_v2:MAI_03" (the TTS CLI default).
+  id: "avocado_v2:MAI_03"
+
+  # Narration speed, as passed to: tts speak --speed <n> ...
+  # Allowed: integer, typically 80-120. Default: 100 (the CLI default).
+  speed: 100
+
+  # Narration language, ISO 639-1 code; normally matches channel.language.
+  # Allowed: ISO 639-1 code. Default: "en".
+  language: en
+
+  # --- TTS engine (added 27 Nov 2026, standalone support) ----------------
+  # Which voice engine the voice step uses. The Muse TTS CLI only exists
+  # inside Muse; outside Muse the default is edge-tts (free, no key).
+  # Resolution order: --engine flag > YFA_TTS_ENGINE env var > this
+  # field > auto-detect (Muse CLI present -> "muse", else "edge-tts").
+  # Allowed: "" (auto-detect) | muse | edge-tts | kokoro | piper.
+  # Default: "" (auto-detect).
+  engine: ""
+
+  # Edge-tts voice name (only used when engine is "edge-tts").
+  # Allowed: any Microsoft Edge neural voice name, e.g. "en-US-GuyNeural".
+  # Default: "" (a per-language default is used: en -> en-US-GuyNeural,
+  # es -> es-ES-AlvaroNeural, de -> de-DE-ConradNeural,
+  # fr -> fr-FR-HenriNeural, ...).
+  edge_voice: ""
+
+  # Kokoro voice id (only used when engine is "kokoro").
+  # Allowed: any Kokoro voice id, e.g. "af_heart".
+  # Default: "af_heart". Note: kokoro pulls torch (several GB).
+  kokoro_voice: "af_heart"
+
+  # Piper voice model file (only used when engine is "piper").
+  # Allowed: path to a .onnx voice model file, e.g. "en_US-lessac-medium.onnx".
+  # Default: "" (required when engine is "piper").
+  piper_model: ""
+
+  # --- Backup voices (added 27 Nov 2026, GitHub merge) ---------------------
+  # The engines above are all wired into the voice step now
+  # (scripts/make_voice.py, scripts/dub.py). Licences:
+  #   - kokoro: hexgrad/Kokoro, Apache-2.0, 82M params, CPU-friendly,
+  #     54 voices / 8 languages. `pip install kokoro` (see
+  #     standalone/requirements-standalone.txt — optional, heavy).
+  #   - edge-tts: rany2/edge-tts, LGPLv3 (MIT only for
+  #     src/edge_tts/srt_composer.py — record it correctly). No API key.
+  #     Use unmodified as library/CLI only.
+  #   - piper: OHF-Voice/piper1-gpl, GPL-3.0 — SEPARATE PROCESS/CLI ONLY,
+  #     never link its code in. Fully offline, per-voice ONNX models.
+
+# --- Brand ------------------------------------------------------------------
+brand:
+  # Primary brand colour, hex. Used for thumbnails, titles, overlays.
+  # Allowed: hex colour "#RRGGBB". Default: "#1F2937" (neutral).
+  primary: "#1F2937"
+
+  # Accent brand colour, hex. Used for highlights, badges, CTAs.
+  # Allowed: hex colour "#RRGGBB". Default: "#F59E0B" (neutral).
+  accent: "#F59E0B"
+
+  # Background colour, hex. Used for thumbnail / slide backgrounds.
+  # Allowed: hex colour "#RRGGBB". Default: "#FFFFFF" (neutral).
+  background: "#FFFFFF"
+
+  # Main text colour, hex.
+  # Allowed: hex colour "#RRGGBB". Default: "#111827" (neutral).
+  text: "#111827"
+
+  # Bold font file used for thumbnail / on-screen titles.
+  # Allowed: absolute path to a .ttf font file.
+  # Default: "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf".
+  font_bold: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+
+  # Regular font file used for on-screen body text.
+  # Allowed: absolute path to a .ttf font file.
+  # Default: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf".
+  font_regular: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+
+# --- Cadence ----------------------------------------------------------------
+cadence:
+  # Shorts produced per week.
+  # Allowed: integer >= 0. Default: 3.
+  shorts_per_week: 3
+
+  # Long-form videos produced per week.
+  # Allowed: integer >= 0. Default: 2.
+  longs_per_week: 2
+
+  # Weekday on which the week's videos are produced.
+  # Allowed: Monday | Tuesday | Wednesday | Thursday | Friday | Saturday | Sunday.
+  # Default: "Tuesday".
+  production_day: Tuesday
+
+  # Weekday on which the weekly review (see templates/weekly-report.md) happens.
+  # Allowed: Monday | Tuesday | Wednesday | Thursday | Friday | Saturday | Sunday.
+  # Default: "Sunday".
+  review_day: Sunday
+
+# --- Playlists --------------------------------------------------------------
+playlists:
+  # List of playlists this channel publishes into.
+  # Each entry: {name, description}. At least one entry is recommended.
+  # The first entry is the default playlist for Shorts unless a video
+  # overrides it in its upload sheet.
+  # Replace the placeholder entry below with the channel's real playlists.
+  # NOTE: channel.yaml is read as-is — no {{placeholder}} in this file is
+  # ever substituted. Write the real playlist name here.
+  - name: "Getting Started"
+    description: "Placeholder playlist — replace with the channel's real playlist name and description."
+
+# --- Upload defaults --------------------------------------------------------
+upload_defaults:
+  # Audience setting for every upload, unless a video overrides it.
+  # Allowed: "Not made for kids" | "Made for kids".
+  # Default: "Not made for kids".
+  audience: "Not made for kids"
+
+  # Default video language, ISO 639-1 code.
+  # Allowed: ISO 639-1 code. Default: "en".
+  language: en
+
+  # Default visibility at publish time.
+  # Allowed: Public | Unlisted | Private. Default: "Public".
+  visibility: Public
+
+  # YouTube category.
+  # Allowed: a YouTube category name, e.g. "Howto & Style", "Education",
+  #   "People & Blogs", "Entertainment". Default: "Howto & Style".
+  category: "Howto & Style"
+
+  # Licence.
+  # Allowed: Standard | Creative Commons. Default: "Standard".
+  license: Standard
+
+# --- Publishing -------------------------------------------------------------
+publishing:
+  # Require human approval before any video is published.
+  # Allowed: true | false. Default: true.
+  approve_before_publish: true
+
+  # Require a copyright check (YouTube Studio checks) before publishing.
+  # Allowed: true | false. Default: true.
+  copyright_check_required: true
+
+  # Close the browser tab/window as soon as a publish task is complete.
+  # Allowed: true | false. Default: true.
+  close_tab_after_publish: true
+
+  # How publishing is done.
+  # Allowed: "api-first" (YouTube Data API v3 via scripts/publish_api.py)
+  #   | "youtube-studio-browser" (publish via YouTube Studio in the
+  #   browser). Default: "api-first". The browser route remains the
+  #   fallback when the API route is unavailable.
+  publish_via: api-first
+
+# --- YouTube Data API (API-first publishing) --------------------------------
+# Added 27 Nov 2026 (GitHub merge). Used by scripts/publish_api.py.
+# Quota (Google Quota Calculator, 2026-10-15 page): 100 videos.insert
+# calls/day + 100 search.list calls/day in their own buckets (1 unit
+# each); all other endpoints share 10,000 units/day (videos.update /
+# thumbnails.set / playlistItems.insert ~50 each, captions.insert ~400).
+# Quotas reset at midnight Pacific Time and are per PROJECT, not per
+# channel. Some brand-new projects start at 0 quota — check Cloud
+# Console -> APIs & Services -> YouTube Data API v3 -> Quotas first.
+youtube_api:
+  # Path to the Desktop-app OAuth client secrets JSON downloaded from
+  # Google Cloud (Credentials -> Create OAuth client ID -> Desktop app).
+  # NEVER commit this file. Default: channels/<slug>/client_secret.json.
+  # Allowed: absolute path or path relative to the channel directory.
+  client_secrets_file: client_secret.json
+
+  # Path to the per-channel OAuth token JSON, created by the one-time
+  # browser consent run and auto-refreshed afterwards.
+  # NEVER commit this file. Default: channels/<slug>/token.json.
+  # Allowed: absolute path or path relative to the channel directory.
+  token_file: token.json
+
+  # Default privacy for API uploads. Private-first is the safe pattern:
+  # upload private (+ publishAt for scheduling) and flip to public
+  # after the copyright check passes.
+  # Allowed: private | unlisted | public. Default: "private".
+  privacy_default: private
+
+  # Publish mode. Must match publishing.publish_via.
+  # Allowed: "api-first" | "youtube-studio-browser". Default: "api-first".
+  publish_mode: api-first
+
+  # Free-text quota note for this channel (e.g. which Cloud project it
+  # shares its 100 uploads/day with). Not read by any script.
+  quota_notes: ""
+
+# --- SEO --------------------------------------------------------------------
+seo:
+  # Default hashtags appended to descriptions (without "#", one per line).
+  # Leave empty [] if the channel has no standing hashtags; per-video
+  # hashtags go in the video's upload sheet instead.
+  # Allowed: list of strings. Default: [].
+  default_hashtags: []
+
+  # Standard subscribe call-to-action line used in descriptions.
+  # Allowed: any string. Default: "" (must be set per channel).
+  subscribe_cta: ""
+
+  # Channel tag used for tracking / reporting (e.g. the channel slug).
+  # Allowed: any string. Default: "" (must be set per channel).
+  channel_tag: ""
+
+# --- Competitors ------------------------------------------------------------
+competitors:
+  # List of competitor channels to watch (see scripts/competitor_watch.py).
+  # Each entry: {name, handle_or_id, url}.
+  # Empty by default — add entries per channel. Example (commented out):
+  #   - name: "Example Competitor"
+  #     handle_or_id: "@examplecompetitor"
+  #     url: "https://www.youtube.com/@examplecompetitor"
+  []
+
+# --- Second language --------------------------------------------------------
+second_language:
+  # Whether a second-language (dubbed) version of the channel is produced.
+  # Allowed: true | false. Default: false.
+  enabled: false
+
+  # Second language, ISO 639-1 code.
+  # Allowed: ISO 639-1 code. Default: "es".
+  language: es
+
+  # TTS voice id for the second language (only used when the TTS engine
+  # is "muse").
+  # Allowed: any voice id supported by the TTS CLI.
+  # Default: "avocado_v2:MAI_03" (the TTS CLI default).
+  voice_id: "avocado_v2:MAI_03"
+
+  # Engine-specific second-language voices (only used when engine matches):
+  # edge_voice = Edge voice name, kokoro_voice = Kokoro voice id,
+  # piper_model = path to a .onnx voice model file.
+  # engine: "" (uses the channel's voice.engine / auto-detect).
+  engine: ""
+  edge_voice: ""
+  kokoro_voice: ""
+  piper_model: ""
+
+# --- A/B testing ------------------------------------------------------------
+ab_test:
+  # Number of title variants to test per video.
+  # Allowed: integer >= 1. Default: 3.
+  title_variants: 3
+
+  # Number of thumbnail variants to test per video.
+  # Allowed: integer >= 1. Default: 2.
+  thumbnail_variants: 2
+
+# --- Alerts -----------------------------------------------------------------
+alerts:
+  # Velocity multiplier that triggers a breakout alert: a video whose
+  # views in window_days exceed this multiple of the channel's recent
+  # average triggers an alert (see scripts/alerts.py).
+  # Allowed: number > 1.0. Default: 2.0.
+  velocity_multiplier: 2.0
+
+  # Window in days over which velocity is measured.
+  # Allowed: integer >= 1. Default: 7.
+  window_days: 7
+
+# --- Repurposing ------------------------------------------------------------
+repurpose:
+  # Number of Shorts clips cut from each Long video.
+  # Allowed: integer >= 0. Default: 3.
+  clips_per_long: 3
+
+  # Caption style for repurposed clips.
+  # Allowed: "burned-in" | "none". Default: "burned-in".
+  caption_style: burned-in
+
+# --- Batch production -------------------------------------------------------
+batch:
+  # Weekly production queue sizes for batch_produce.py.
+  week_queue:
+    # Shorts to produce in one weekly batch.
+    # Allowed: integer >= 0. Default: 3.
+    shorts: 3
+
+    # Longs to produce in one weekly batch.
+    # Allowed: integer >= 0. Default: 2.
+    longs: 2

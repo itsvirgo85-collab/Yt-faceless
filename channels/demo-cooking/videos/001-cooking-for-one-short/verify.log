@@ -1,0 +1,20 @@
+verify_video.py /home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/video.mp4
+INFO: duration=50.00s
+PASS: duration 50.00s (matches expected 50.00s)
+INFO: resolution=1080x1920 codec=h264 fps=30.00
+PASS: width 1080 matches expected
+PASS: height 1920 matches expected
+PASS: video codec h264 present
+PASS: fps 30.00
+PASS: audio stream(s) present: 1 (aac)
+PASS: frame at 5.0s readable by PIL (116043 bytes): /home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/frames/frame_5_0.jpg
+PASS: frame at 25.0s readable by PIL (115819 bytes): /home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/frames/frame_25_0.jpg
+PASS: frame at 45.0s readable by PIL (131016 bytes): /home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/001-cooking-for-one-short/frames/frame_45_0.jpg
+PASS: thumbnail.jpg readable by PIL, 1280x720, 88244 bytes
+PASS: scenes.yaml parses (5 scene(s))
+PASS: voice clip c0.mp3 exists (77886 bytes)
+PASS: voice clip c1.mp3 exists (82878 bytes)
+PASS: voice clip c2.mp3 exists (58597 bytes)
+PASS: voice clip c3.mp3 exists (76542 bytes)
+PASS: voice clip c4.mp3 exists (87486 bytes)
+RESULT: PASS (0 failure(s))

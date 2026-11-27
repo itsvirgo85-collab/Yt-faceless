@@ -1,0 +1,13 @@
+type: short
+keyword: "cooking for one"
+title: "Cooking For One"
+scenes:
+  - image: "images/scene0.webp"
+    duration: 10
+    narration: "[Hook for: cooking for one]"
+  - image: "images/scene1.webp"
+    duration: 10
+    narration: "[Main point for: cooking for one]"
+  - image: "images/scene2.webp"
+    duration: 10
+    narration: "[Close for: cooking for one]"

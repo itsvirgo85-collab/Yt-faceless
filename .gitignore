@@ -1,0 +1,14 @@
+# Dashboard job logs (per-run, never committed)
+web/jobs/
+web/jobs/*.log
+web/jobs/*.json
+# Build intermediates (per-video render scratch)
+.build_tmp/
+__pycache__/
+*.pyc
+.venv/
+# YouTube OAuth credentials — never commit
+client_secret.json
+token.json
+channels/*/client_secret.json
+channels/*/token.json

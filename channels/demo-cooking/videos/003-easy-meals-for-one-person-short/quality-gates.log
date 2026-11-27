@@ -1,0 +1,8 @@
+Quality gates: /home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/003-easy-meals-for-one-person-short (short)
+[FAIL] hook — no hook question/statement in first ~10 words: '[Hook for: easy meals for one person]'
+[PASS] fact-check — no numeric claims found in script.md; no sources line required
+[FAIL] readability — no sentences found in narration
+[PASS] duration-fit — no voice clips yet; estimated narration 8.8s (22 words at ~150 wpm) fits total video 30.0s
+[FAIL] visual — scene 0 image missing: /home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/003-easy-meals-for-one-person-short/images/scene0.webp; scene 1 image missing: /home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/003-easy-meals-for-one-person-short/images/scene1.webp; scene 2 image missing: /home/hatch/workspace/youtube-faceless-automation/channels/demo-cooking/videos/003-easy-meals-for-one-person-short/images/scene2.webp
+[WARN] visual-no-face — manual no-face check required: automated face detection is not available — a human must confirm no faces appear in any scene image
+RESULT: FAIL (3 gate(s) failed)

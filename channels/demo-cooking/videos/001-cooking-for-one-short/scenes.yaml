@@ -1,0 +1,34 @@
+type: short
+keyword: "cooking for one"
+title: "I Only Cook for One — Here's My 15-Minute Dinner"
+scenes:
+  - image: "images/scene0.webp"
+    duration: 10
+    narration: "Do you only cook for one? Here's a real dinner in fifteen minutes. No leftovers, no waste, and only one pan to wash."
+    lines:
+      - { text: "COOKING FOR ONE?", size: 72, color: "white", y: 900 }
+      - { text: "15-MINUTE DINNER", size: 56, color: "accent", y: 1020 }
+  - image: "images/scene1.webp"
+    duration: 10
+    narration: "You need one chicken breast, a pouch of microwave rice, butter, garlic, half a lemon, and salt and pepper. That's the whole list."
+    lines:
+      - { text: "6 INGREDIENTS", size: 72, color: "white", y: 900 }
+      - { text: "THAT IS THE WHOLE LIST", size: 48, color: "accent", y: 1020 }
+  - image: "images/scene2.webp"
+    duration: 10
+    narration: "Slice the chicken thin, season it well, and sear it in butter over medium-high heat. Three to four minutes a side, until golden."
+    lines:
+      - { text: "SLICE IT THIN", size: 72, color: "white", y: 900 }
+      - { text: "3-4 MINUTES A SIDE", size: 56, color: "accent", y: 1020 }
+  - image: "images/scene3.webp"
+    duration: 10
+    narration: "Drop in the garlic and a squeeze of lemon, and spoon the butter over the chicken. Your rice pouch takes ninety seconds in the microwave."
+    lines:
+      - { text: "GARLIC + LEMON", size: 72, color: "white", y: 900 }
+      - { text: "RICE: 90 SECONDS", size: 56, color: "accent", y: 1020 }
+  - image: "images/scene4.webp"
+    duration: 10
+    narration: "Plate it up, scatter a little parsley, and dinner is done. Fifteen minutes, one pan, one happy cook. Subscribe for more meals for one."
+    lines:
+      - { text: "DINNER IS DONE", size: 72, color: "white", y: 900 }
+      - { text: "15 MINUTES. ONE PAN.", size: 56, color: "accent", y: 1020 }

@@ -1,0 +1,9 @@
+Quality gates: channels/demo-cooking/videos/001-cooking-for-one-short (short)
+[PASS] hook — scene 0 opens with hook in first ~10 words: "Do you only cook for one? Here's a real dinner"; duration 10.0s <= 10s (short)
+[PASS] fact-check — 42 numeric claim(s) found and a Sources/Fact-check line is present
+[PASS] readability — average 9.8 words/sentence across 12 sentence(s) (range 8-22)
+[PASS] duration-fit — total video 50.0s is inside the 45-60s Short range
+[PASS] duration-fit-clips — 5 voice clip(s) fit their scenes; total narration 38.4s <= total video 50.0s
+[PASS] visual — 5 scene image(s) exist, readable by PIL, correct aspect for short
+[WARN] visual-no-face — manual no-face check required: automated face detection is not available — a human must confirm no faces appear in any scene image
+RESULT: PASS

@@ -1,0 +1,15 @@
+{
+  "channel": "",
+  "next_number": 1,
+  "queue": [
+    {
+      "number": 1,
+      "type": "short",
+      "keyword": "",
+      "title": "",
+      "status": "planned",
+      "video_dir": ""
+    }
+  ],
+  "notes": "status: planned|in_production|ready|published|skipped"
+}

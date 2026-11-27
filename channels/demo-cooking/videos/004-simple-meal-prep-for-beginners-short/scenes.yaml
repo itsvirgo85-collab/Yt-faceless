@@ -1,0 +1,13 @@
+type: short
+keyword: "simple meal prep for beginners"
+title: "Simple Meal Prep For Beginners"
+scenes:
+  - image: "images/scene0.webp"
+    duration: 10
+    narration: "[Hook for: simple meal prep for beginners]"
+  - image: "images/scene1.webp"
+    duration: 10
+    narration: "[Main point for: simple meal prep for beginners]"
+  - image: "images/scene2.webp"
+    duration: 10
+    narration: "[Close for: simple meal prep for beginners]"

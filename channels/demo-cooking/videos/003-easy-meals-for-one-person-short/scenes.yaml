@@ -1,0 +1,13 @@
+type: short
+keyword: "easy meals for one person"
+title: "Easy Meals For One Person"
+scenes:
+  - image: "images/scene0.webp"
+    duration: 10
+    narration: "[Hook for: easy meals for one person]"
+  - image: "images/scene1.webp"
+    duration: 10
+    narration: "[Main point for: easy meals for one person]"
+  - image: "images/scene2.webp"
+    duration: 10
+    narration: "[Close for: easy meals for one person]"
